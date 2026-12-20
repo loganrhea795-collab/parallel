@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    />
+    <title>Parallel</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><span class="mark"></span>Parallel</div>
+        <div class="row">
+          <button class="quiet" id="archive" data-icon="archive">
+            Archived
+          </button>
+          <div class="divider"></div>
+          <button
+            class="icon quiet"
+            title="How Parallel works"
+            aria-label="Help"
+            id="help"
+            data-icon="help"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1>Sessions</h1>
+          <div id="summary" aria-live="polite">Loading sessions…</div>
+        </div>
+        <button id="create" class="primary" data-icon="plus">
+          New session
+        </button>
+      </div>
+      <div class="toolbar">
+        <div id="filters" class="row" aria-label="Filter by app"></div>
+        <div class="row viewTools">
+          <button
+            id="tile"
+            data-icon="tile"
+            class="quiet"
+            disabled
+            title="Open two or more sessions to tile windows"
+          >
+            Tile windows
+          </button>
+          <div class="divider"></div>
+          <div class="switch">
+            <button
+              id="grid"
+              class="icon"
+              data-icon="grid"
+              title="Grid view"
+              aria-label="Grid view"
+            ></button
+            ><button
+              id="list"
+              class="icon"
+              data-icon="list"
+              title="List view"
+              aria-label="List view"
+            ></button>
+          </div>
+        </div>
+      </div>
+      <div id="cards"></div>
+      <footer>
+        <span data-icon="lock"></span>Each session uses a separate desktop
+        profile. Sign in once per account.
+      </footer>
+    </main>
+    <dialog id="editor">
+      <form id="editForm">
+        <div class="modalHead">
+          <h2 id="title"></h2>
+          <button
+            type="button"
+            class="quiet icon"
+            data-icon="cross"
+            data-close
+            aria-label="Close"
+          ></button>
+        </div>
+        <fieldset id="picker">
+          <legend>Desktop app</legend>
+          <div class="choices">
+            <button type="button" data-provider="ChatGPT">
+              <i class="logo ChatGPT"></i>ChatGPT</button
+            ><button type="button" data-provider="Claude">
+              <i class="logo Claude"></i>Claude
+            </button>
+          </div>
+        </fieldset>
+        <label for="label">Session name</label
+        ><input
+          id="label"
+          required
+          maxlength="44"
+          autocomplete="off"
+          placeholder="e.g. Personal"
+        />
+        <p id="hint"></p>
+        <div class="actions">
+          <button class="quiet" data-icon="archive" type="button" id="hide">
+            Archive
+          </button>
+          <div class="grow"></div>
+          <button type="button" data-close>Cancel</button
+          ><button type="submit" class="primary" id="save">
+            Create session
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="info">
+      <div class="modalHead">
+        <h2 id="infoTitle"></h2>
+        <button
+          class="quiet icon"
+          data-icon="cross"
+          data-close
+          aria-label="Close"
+        ></button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+    <div role="alert" id="toast" hidden></div>
+  </body>
+</html>
